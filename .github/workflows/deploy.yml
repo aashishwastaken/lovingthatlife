@@ -1,0 +1,63 @@
+# Continuous deployment for Loving That Life (static site on Firebase Hosting free Spark plan).
+# Supports keyless Workload Identity Federation (scripts/setup-github-deploy.sh)
+# or a FIREBASE_SERVICE_ACCOUNT JSON secret (firebase init hosting:github).
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-lovingthatlife
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: check
+    if: ${{ vars.FIREBASE_PROJECT_ID != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://lovingthatlife.com
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      # Path A: Keyless Workload Identity Federation (recommended, zero stored keys)
+      - name: Authenticate to Google Cloud (WIF)
+        if: ${{ vars.GCP_WIF_PROVIDER != '' }}
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+
+      - name: Deploy live channel via Firebase CLI (WIF)
+        if: ${{ vars.GCP_WIF_PROVIDER != '' }}
+        run: npx --yes firebase-tools@13 deploy --only hosting --project "${{ vars.FIREBASE_PROJECT_ID }}" --non-interactive
+
+      # Path B: Service account JSON secret fallback (from `firebase init hosting:github`)
+      - name: Deploy live channel via Firebase Hosting Action
+        if: ${{ vars.GCP_WIF_PROVIDER == '' && secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
