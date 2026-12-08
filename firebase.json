@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "lovingthatlife",
     "public": "dist",
     "ignore": [
       "firebase.json",

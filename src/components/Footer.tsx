@@ -58,18 +58,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/apps#calorie-counter" className="transition-colors hover:text-white">
-                  Calorie Counter
-                </Link>
-              </li>
-              <li>
                 <Link to="/apps#expense-tracker" className="transition-colors hover:text-white">
                   Expense Tracker
-                </Link>
-              </li>
-              <li>
-                <Link to="/apps#balance-tracker" className="transition-colors hover:text-white">
-                  Balance Tracker
                 </Link>
               </li>
             </ul>

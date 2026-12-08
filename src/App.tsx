@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { WaitlistModal } from './components/WaitlistModal';
+import { trackPageView } from './lib/firebase';
 import { AboutPage } from './pages/AboutPage';
 import { AppsPage } from './pages/AppsPage';
 import { BlogPage } from './pages/BlogPage';
@@ -14,6 +15,7 @@ function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    trackPageView(pathname);
   }, [pathname]);
   return null;
 }

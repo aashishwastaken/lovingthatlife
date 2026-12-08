@@ -15,8 +15,9 @@ export function PrivacyPage() {
         <h1 className="text-4xl font-extrabold tracking-tight text-white">Privacy Policy</h1>
         <p className="text-zinc-400">
           This site (<strong className="text-white">{BRAND.domain}</strong>) is a static showcase
-          website for {BRAND.name}. It does not run advertising trackers or collect server-side
-          analytics. Waitlist preferences entered on this site are stored locally in your browser.
+          website for {BRAND.name}. It does not run advertising trackers; it uses Firebase
+          Analytics solely for aggregate traffic and page-view insights. Waitlist preferences
+          entered on this site are stored locally in your browser.
         </p>
         <p className="text-zinc-400">
           Individual products under {BRAND.name}, such as Health Tracker, provide their own

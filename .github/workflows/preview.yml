@@ -1,4 +1,4 @@
-# Deploys a temporary Firebase Hosting preview channel for pull requests (free on Spark plan).
+# Deploys a temporary Firebase Hosting preview channel for pull requests.
 name: PR Preview
 
 on:
@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_FIREBASE_MEASUREMENT_ID: ${{ vars.VITE_FIREBASE_MEASUREMENT_ID }}
 
       - name: Authenticate to Google Cloud (WIF)
         if: ${{ vars.GCP_WIF_PROVIDER != '' }}

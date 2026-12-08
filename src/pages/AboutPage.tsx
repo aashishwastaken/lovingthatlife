@@ -16,7 +16,7 @@ const PILLARS = [
   {
     icon: Layers,
     title: 'One cohesive umbrella',
-    body: 'Loving That Life connects health, nutrition, personal finance, and daily balance under shared engineering standards and transparent pricing.',
+    body: 'Loving That Life connects daily health and personal finance under shared engineering standards and transparent pricing.',
   },
 ];
 

@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Sparkles, X } from 'lucide-react';
 import { ECOSYSTEM_APPS } from '../data/ecosystem';
+import { trackEvent } from '../lib/firebase';
 
 interface WaitlistModalProps {
   open: boolean;
@@ -40,6 +41,7 @@ export function WaitlistModal({ open, initialApp, onClose }: WaitlistModalProps)
       // Ignore storage quota / private-mode restrictions on static site
     }
     setSubmitted(true);
+    trackEvent('join_waitlist', { app_name: selectedApp });
   };
 
   const resetAndClose = () => {

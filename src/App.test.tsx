@@ -10,7 +10,8 @@ describe('Loving That Life website', () => {
     expect(screen.getByText(/One app\. Every goal\./i)).toBeInTheDocument();
     expect(screen.getAllByText(/Health Tracker/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Expense Tracker/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Balance Tracker/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Calorie Counter/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Balance Tracker/i)).not.toBeInTheDocument();
   });
 
   it('switches Health Tracker feature tabs interactively', async () => {

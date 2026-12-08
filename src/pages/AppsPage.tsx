@@ -123,7 +123,7 @@ export function AppsPage({ onOpenWaitlist }: AppsPageProps) {
         <h2 className="mt-20 text-2xl font-bold text-white sm:text-3xl">
           Coming next in the ecosystem
         </h2>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
           {upcomingApps.map((app, idx) => (
             <motion.article
               key={app.id}

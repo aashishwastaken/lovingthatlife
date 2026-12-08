@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Bell, Compass, Flame, HeartPulse, Wallet } from 'lucide-react';
+import { ArrowUpRight, Bell, HeartPulse, Wallet } from 'lucide-react';
 import { ECOSYSTEM_APPS, EcosystemApp } from '../data/ecosystem';
 
 interface EcosystemSectionProps {
@@ -8,16 +8,12 @@ interface EcosystemSectionProps {
 
 const APP_ICONS: Record<string, typeof HeartPulse> = {
   'health-tracker': HeartPulse,
-  'calorie-counter': Flame,
   'expense-tracker': Wallet,
-  'balance-tracker': Compass,
 };
 
 const ACCENT_STYLES: Record<EcosystemApp['accent'], string> = {
   teal: 'from-teal-400/20 to-emerald-500/5 border-teal-400/30 text-teal-300',
-  emerald: 'from-emerald-400/15 to-teal-500/5 border-emerald-400/20 text-emerald-300',
   amber: 'from-amber-400/15 to-orange-500/5 border-amber-400/20 text-amber-300',
-  violet: 'from-violet-400/15 to-fuchsia-500/5 border-violet-400/20 text-violet-300',
 };
 
 export function EcosystemSection({ onOpenWaitlist }: EcosystemSectionProps) {
@@ -40,12 +36,12 @@ export function EcosystemSection({ onOpenWaitlist }: EcosystemSectionProps) {
             </h2>
           </div>
           <p className="max-w-md text-sm text-zinc-400">
-            Loving That Life brings together calm, privacy-respecting apps across health, nutrition,
-            personal finance, and daily balance.
+            Loving That Life brings together calm, privacy-respecting apps across daily health and
+            personal finance.
           </p>
         </motion.div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           {ECOSYSTEM_APPS.map((app, index) => {
             const Icon = APP_ICONS[app.id] ?? HeartPulse;
             const accentClass = ACCENT_STYLES[app.accent];

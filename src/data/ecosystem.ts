@@ -15,7 +15,7 @@ export interface EcosystemApp {
   description: string;
   status: 'live' | 'coming-soon';
   platforms: string[];
-  accent: 'teal' | 'amber' | 'violet' | 'emerald';
+  accent: 'teal' | 'amber';
   webUrl?: string;
   features: string[];
 }
@@ -34,12 +34,12 @@ export const BRAND = {
   name: 'Loving That Life',
   domain: 'lovingthatlife.com',
   email: 'hello@lovingthatlife.com',
-  tagline: 'One ecosystem of apps designed to help you live healthier, spend smarter, and feel better — every single day.',
+  tagline: 'One ecosystem of apps designed to help you live healthier and spend smarter — every single day.',
   heroBadge: 'Your life. Upgraded.',
   heroTitleLine1: 'Live the Life',
   heroTitleLine2: 'You Love',
   heroSubtitle:
-    'Thoughtfully designed lifestyle apps that help you eat better, build lasting habits, and feel your best — every single day.',
+    'Thoughtfully designed lifestyle apps that help you eat better, track your health, and spend smarter — every single day.',
   healthTrackerWebUrl: 'https://health-track-515416.web.app',
 } as const;
 
@@ -116,17 +116,6 @@ export const ECOSYSTEM_APPS: EcosystemApp[] = [
     features: ['350+ Indian dishes & AI photo logging', 'Offline-first Android + Web sync', 'Free tier + ₹99/mo Premium'],
   },
   {
-    id: 'calorie-counter',
-    name: 'Calorie Counter',
-    tagline: 'Focused macro & portion logging built for quick daily check-ins.',
-    description:
-      'A streamlined companion powered by our verified Indian & global ingredient database for fast meal scanning and macro targets.',
-    status: 'coming-soon',
-    platforms: ['Android', 'iOS', 'Web'],
-    accent: 'emerald',
-    features: ['Instant macro & protein breakdown', 'Homemade dish portion calculator', 'Zero ad clutter'],
-  },
-  {
     id: 'expense-tracker',
     name: 'Expense Tracker',
     tagline: 'Spend smarter with calm, clutter-free daily expense awareness.',
@@ -136,17 +125,6 @@ export const ECOSYSTEM_APPS: EcosystemApp[] = [
     platforms: ['Android', 'iOS', 'Web'],
     accent: 'amber',
     features: ['1-tap daily expense logging', 'Monthly category caps', 'Private offline-first ledger'],
-  },
-  {
-    id: 'balance-tracker',
-    name: 'Balance Tracker',
-    tagline: 'Habits, mood, sleep & screen balance in one calm daily rhythm.',
-    description:
-      'Connect how you sleep, move, and spend your focus so every day feels intentional instead of reactive.',
-    status: 'coming-soon',
-    platforms: ['Android', 'iOS'],
-    accent: 'violet',
-    features: ['Daily energy & mood check-ins', 'Gentle habit streaks', 'Weekly reflection prompts'],
   },
 ];
 

@@ -1,6 +1,6 @@
-# Continuous deployment for Loving That Life (static site on Firebase Hosting free Spark plan).
-# Supports keyless Workload Identity Federation (scripts/setup-github-deploy.sh)
-# or a FIREBASE_SERVICE_ACCOUNT JSON secret (firebase init hosting:github).
+# Continuous deployment for Loving That Life (static site on Firebase Hosting).
+# Uses keyless Workload Identity Federation (scripts/setup-github-deploy.sh)
+# or a FIREBASE_SERVICE_ACCOUNT JSON secret fallback.
 name: Deploy to Firebase Hosting
 
 on:
@@ -39,8 +39,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_FIREBASE_MEASUREMENT_ID: ${{ vars.VITE_FIREBASE_MEASUREMENT_ID }}
 
-      # Path A: Keyless Workload Identity Federation (recommended, zero stored keys)
+      # Path A: Keyless Workload Identity Federation (zero stored keys)
       - name: Authenticate to Google Cloud (WIF)
         if: ${{ vars.GCP_WIF_PROVIDER != '' }}
         uses: google-github-actions/auth@v2
@@ -52,7 +54,7 @@ jobs:
         if: ${{ vars.GCP_WIF_PROVIDER != '' }}
         run: npx --yes firebase-tools@13 deploy --only hosting --project "${{ vars.FIREBASE_PROJECT_ID }}" --non-interactive
 
-      # Path B: Service account JSON secret fallback (from `firebase init hosting:github`)
+      # Path B: Service account JSON secret fallback
       - name: Deploy live channel via Firebase Hosting Action
         if: ${{ vars.GCP_WIF_PROVIDER == '' && secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
         uses: FirebaseExtended/action-hosting-deploy@v0
