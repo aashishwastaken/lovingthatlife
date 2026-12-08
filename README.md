@@ -1,6 +1,6 @@
 # Loving That Life (`lovingthatlife.com`)
 
-Umbrella company website for **Loving That Life** lifestyle apps, featuring **Health Tracker** (`https://health-track-515416.web.app`) and upcoming **Expense Tracker**.
+Umbrella company website for **Loving That Life** lifestyle apps, featuring **Health Tracker** (`https://health-tracker.lovingthatlife.com`) and upcoming **Expense Tracker**.
 
 Static React + TypeScript + Vite + Tailwind CSS + Framer Motion website with **Firebase Analytics** and **Firebase Hosting** (`lovingthatlife` project), deployed via GitHub Actions.
 

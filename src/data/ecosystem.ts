@@ -33,14 +33,14 @@ export interface BlogPost {
 export const BRAND = {
   name: 'Loving That Life',
   domain: 'lovingthatlife.com',
-  email: 'hello@lovingthatlife.com',
+  email: 'support@lovingthatlife.com',
   tagline: 'One ecosystem of apps designed to help you live healthier and spend smarter — every single day.',
   heroBadge: 'Your life. Upgraded.',
   heroTitleLine1: 'Live the Life',
   heroTitleLine2: 'You Love',
   heroSubtitle:
     'Thoughtfully designed lifestyle apps that help you eat better, track your health, and spend smarter — every single day.',
-  healthTrackerWebUrl: 'https://health-track-515416.web.app',
+  healthTrackerWebUrl: 'https://health-tracker.lovingthatlife.com',
 } as const;
 
 export const HEALTH_TRACKER_FEATURES: AppFeature[] = [
@@ -112,7 +112,7 @@ export const ECOSYSTEM_APPS: EcosystemApp[] = [
     status: 'live',
     platforms: ['Web App', 'Android'],
     accent: 'teal',
-    webUrl: 'https://health-track-515416.web.app',
+    webUrl: 'https://health-tracker.lovingthatlife.com',
     features: ['350+ Indian dishes & AI photo logging', 'Offline-first Android + Web sync', 'Free tier + ₹99/mo Premium'],
   },
   {

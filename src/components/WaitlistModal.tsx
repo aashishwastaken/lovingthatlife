@@ -99,7 +99,7 @@ export function WaitlistModal({ open, initialApp, onClose }: WaitlistModalProps)
                 </p>
                 <div className="mt-6 flex flex-col gap-2.5">
                   <a
-                    href="https://health-track-515416.web.app"
+                    href="https://health-tracker.lovingthatlife.com"
                     target="_blank"
                     rel="noreferrer"
                     className="rounded-full bg-teal-400 px-5 py-3 text-sm font-semibold text-zinc-950 transition-transform hover:scale-[1.02]"
@@ -163,7 +163,7 @@ export function WaitlistModal({ open, initialApp, onClose }: WaitlistModalProps)
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@lovingthatlife.com"
+                      placeholder="you@example.com"
                       className="mt-1.5 w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-teal-400 focus:outline-none"
                     />
                     {error && <p className="mt-1.5 text-xs text-rose-400">{error}</p>}

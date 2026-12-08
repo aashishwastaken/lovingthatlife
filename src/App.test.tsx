@@ -36,7 +36,7 @@ describe('Loving That Life website', () => {
     expect(screen.getByText(/Please enter a valid email address/i)).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText(/Email address/i), {
-      target: { value: 'aashi@lovingthatlife.com' },
+      target: { value: 'user@example.com' },
     });
     fireEvent.click(screen.getByRole('button', { name: /Reserve Early Access/i }));
 
